@@ -10,9 +10,11 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" {% if lang in rtl_languages %}dir="rtl"{% endif %} lang="{{ lang }}" {% include "partials/default_theme.html" %}>
 {%- set site_origin = config.base_url | trim_end_matches(pat="/") %}
-{# Load local scripts from this deployment, but preserve canonical and social metadata. #}
+{# Load local assets from this deployment, but preserve canonical and social metadata. #}
 {% filter replace(from='src="' ~ site_origin ~ '/', to='src="/') %}
+{% filter replace(from='rel="stylesheet" href="' ~ site_origin ~ '/', to='rel="stylesheet" href="/') %}
 {% include "partials/head.html" %}
+{% endfilter %}
 {% endfilter %}
 <body>
 {# Keep same-site navigation on the current host without rewriting external links. #}
