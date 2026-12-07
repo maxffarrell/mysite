@@ -4,7 +4,7 @@ title = "Projects"
 
 ## Current
 
-### [Apps built on Base](https://maxffarrell.github.io/mysite/)
+### [Apps built on Base](../project-demos/)
 
 I built three apps on [Base](https://github.com/maxffarrell/base), a framework that generates lists, forms, and APIs from entity definitions.
 
