@@ -1,15 +1,10 @@
-{% import "macros/rel_attributes.html" as macros_rel_attributes %}
-{% import "macros/translate.html" as macros_translate %}
-
 {%- set language_strings = load_data(path="i18n/" ~ lang ~ '.toml', required=false) -%}
 {%- if not language_strings -%}
     {%- set language_strings = load_data(path="themes/duckquill/i18n/" ~ lang ~ ".toml", required=false) -%}
 {%- endif -%}
-{%- set rtl_languages = ["ar", "arc", "az", "dv", "ff", "he", "ku", "nqo", "fa", "rhg", "syc", "ur"] -%}
-
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" {% if lang in rtl_languages %}dir="rtl"{% endif %} lang="{{ lang }}" {% include "partials/default_theme.html" %}>
-{%- set site_origin = config.base_url | trim_end_matches(pat="/") %}
+<html xmlns="http://www.w3.org/1999/xhtml" dir="{{ text_direction(lang=lang) }}" lang="{{ lang }}" {% include "partials/default_theme.html" %}>
+{%- set site_origin = config.base_url %}
 {# Load local assets from this deployment, but preserve canonical and social metadata. #}
 {% filter replace(from='src="' ~ site_origin ~ '/', to='src="/') %}
 {% filter replace(from='rel="stylesheet" href="' ~ site_origin ~ '/', to='rel="stylesheet" href="/') %}
@@ -25,10 +20,11 @@
 {% set escaped_site_root = escaped_site_origin ~ "&#x2F;" %}
 {% filter replace(from='href="' ~ escaped_site_root, to='href="/') %}
 {% block body %}
-	{%- if config.extra.nav.links %}
+	{%- set rel_attributes = "" -%}
+	{%- if config.extra.nav?.links %}
 		{% include "partials/nav.html" %}
 	{%- endif %}
-	{%- if page.extra.toc_sidebar or section.extra.toc_sidebar -%}
+	{%- if page?.extra?.toc_sidebar or section?.extra?.toc_sidebar -%}
 		<div id="sidebar">
 			<div>
 				{%- include "partials/toc.html" -%}
@@ -37,9 +33,9 @@
 	{%- endif -%}
 	<main id="main-content">
 		{% block custom %}{% endblock custom %}
-		{%- if page.extra.go_to_top or section.extra.go_to_top -%}
+		{%- if page?.extra?.go_to_top or section?.extra?.go_to_top -%}
 			<div id="buttons-container">
-				<a id="go-to-top" href="#top" title="{{ macros_translate::translate(key='go_to_top', default='Go to Top', language_strings=language_strings) }}"><i class="icon"></i></a>
+				<a id="go-to-top" href="#top" title="{{ <translate key='go_to_top' default='Go to Top' language_strings lang /> }}"><i class="icon"></i></a>
 			</div>
 		{%- endif -%}
 		{% block content %}{% endblock content %}

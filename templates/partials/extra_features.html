@@ -1,8 +1,8 @@
 {%- if config.extra.show_copy_button %}
-	<span id="copy-code-text" class="hidden">{{ macros_translate::translate(key="copy_code", default="Copy Code", language_strings=language_strings) }}</span>
+	<span id="copy-code-text" class="hidden">{{ <translate key="copy_code" default="Copy Code" language_strings lang /> }}</span>
 {%- endif %}
 
 {%- if config.build_search_index %}
 	<span id="search-index" class="hidden">/search_index.{{ lang }}.json</span>
-	<span id="more-matches-text" class="hidden">{{ macros_translate::translate(key="more_matches", default="$MATCHES more matches", language_strings=language_strings) }}</span>
+	<span id="more-matches-text" class="hidden">{{ <translate key="more_matches" default="$MATCHES more matches" language_strings lang /> }}</span>
 {%- endif %}

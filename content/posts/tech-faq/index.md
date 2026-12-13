@@ -30,14 +30,14 @@ If it's good in some areas of your house but not others, it's probably related t
 
 My go-to recommendation is a set of [used eeros](https://www.ebay.com/sch/i.html?_from=R40&_nkw=eero+j010001+3+pack&_sacat=0&_stpos=11697&_fcid=1&_sop=15) for around $50
 
-{% alert(warning=true) %}
+{% <alert warning={true}> %}
 Although these have been a great solution for some people, since they are sold through eBay, it is a good idea to:
 
 1. Make sure they include power adapters
 2. Look for a listing where seller offers returns
 3. Pay with PayPal for a better chance of disputing if there is a problem
 
-{% end %}
+{% </alert> %}
 
 When setting up eeros, it's best to connect as many as possible to ethernet, but if this isn't possible, try to place the satellites (the eeros without wired ethernet connection) a maximum of one wall away from the gateway (the one with a wired ethernet connection).
 
@@ -58,9 +58,9 @@ If budget is a concern, take a look at Ubuntu on YouTube and see if it could wor
 
 ## Laptop recommendations
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 As of December 2024
-{% end %}
+{% </alert> %}
 
 - If your eyesight is a concern, go with 15" or larger (trust me!)
 - If you want the best reliability and good battery life, I recommend the MacBook Air M2 with 16GB of RAM

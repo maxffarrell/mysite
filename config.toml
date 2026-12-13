@@ -30,17 +30,16 @@ default_language = "en"
 
 taxonomies = [{ name = "tags", feed = true }]
 
+[markdown]
+bottom_footnotes = false
+smart_punctuation = true
+lazy_async_image = true
+
 [markdown.highlighting]
-highlighting = true
 style = "class"
 
 dark_theme = "solarized-dark"
 light_theme = "solarized-light"
-line_numbers = true
-
-smart_punctuation = true
-lazy_async_image = true
-bottom_footnotes = false
 
 [search]
 index_format = "fuse_json"
